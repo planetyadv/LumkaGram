@@ -188,7 +188,7 @@ public class LumkaCommands {
         if (status instanceof TLRPC.TL_userStatusLastWeek) return "📅 Был(а) на этой неделе";
         if (status instanceof TLRPC.TL_userStatusLastMonth) return "📅 Был(а) в этом месяце";
         if (status instanceof TLRPC.TL_userStatusOffline) {
-            long wasOnline = ((TLRPC.TL_userStatusOffline) status).was_online;
+            long wasOnline = ((TLRPC.TL_userStatusOffline) status).expires;
             if (wasOnline > 0) {
                 SimpleDateFormat sdf = new SimpleDateFormat("d MMM yyyy, HH:mm", new Locale("ru"));
                 return "⚫ Последнее посещение: " + sdf.format(new Date(wasOnline * 1000L));

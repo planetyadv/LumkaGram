@@ -1788,9 +1788,6 @@ public class MentionsAdapter extends RecyclerListView.SelectionAdapter implement
             count += searchResultMusic.size();
         } else if (searchResultCommands != null || quickReplies != null) {
             count += (quickReplies == null ? 0 : quickReplies.size()) + (searchResultCommands == null ? 0 : searchResultCommands.size());
-        } else if (searchResultMusic != null) {
-            if (i < 0 || i >= searchResultMusic.size()) return null;
-            return searchResultMusic.get(i);
         } else if (searchResultSuggestions != null) {
             count += searchResultSuggestions.size();
         }

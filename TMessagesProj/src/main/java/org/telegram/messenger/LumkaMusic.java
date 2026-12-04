@@ -57,6 +57,7 @@ public class LumkaMusic {
         req.filter = new TLRPC.TL_inputMessagesFilterMusic();
         req.q = query.trim();
         req.limit = 25;
+        req.offset_peer = new TLRPC.TL_inputPeerEmpty();
 
         lastReqId = ConnectionsManager.getInstance(account).sendRequest(req, (response, error) -> {
             ArrayList<Track> tracks = new ArrayList<>();
@@ -76,7 +77,7 @@ public class LumkaMusic {
                                     TLRPC.TL_documentAttributeAudio audioAttr = (TLRPC.TL_documentAttributeAudio) attr;
                                     title = audioAttr.title;
                                     performer = audioAttr.performer;
-                                    duration = audioAttr.duration;
+                                    duration = (int) audioAttr.duration;
                                     break;
                                 }
                             }

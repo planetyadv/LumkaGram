@@ -4460,7 +4460,7 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
             } else if (position == addMemberRow) {
                 openAddMember();
             } else if (position == lumkaIdRow) {
-                long id = userId != 0 ? userId : (chatId != 0 ? chatId : dialog_id);
+                long id = userId != 0 ? userId : (chatId != 0 ? chatId : ProfileActivity.this.getDialogId());
                 AndroidUtilities.addToClipboard(String.valueOf(id));
                 if (getParentActivity() != null) {
                     BulletinFactory.of(ProfileActivity.this).createCopyBulletin(LocaleController.getString(R.string.LinkCopied)).show();
@@ -7443,7 +7443,7 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
 
     private boolean processOnClickOrPress(final int position, final View view, final float x, final float y) {
         if (position == lumkaIdRow) {
-            long id = userId != 0 ? userId : (chatId != 0 ? chatId : dialog_id);
+            long id = userId != 0 ? userId : (chatId != 0 ? chatId : ProfileActivity.this.getDialogId());
             AndroidUtilities.addToClipboard(String.valueOf(id));
             if (getParentActivity() != null) {
                 BulletinFactory.of(ProfileActivity.this).createCopyBulletin(LocaleController.getString(R.string.LinkCopied)).show();
@@ -13695,7 +13695,7 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
                         isFragmentPhoneNumber = phoneNumber != null && phoneNumber.matches("888\\d{8}");
                         detailCell.setTextAndValue(text, LocaleController.getString(isFragmentPhoneNumber ? R.string.AnonymousNumber : R.string.PhoneMobile), false);
                     } else if (position == lumkaIdRow) {
-                        long id = userId != 0 ? userId : (chatId != 0 ? chatId : dialog_id);
+                        long id = userId != 0 ? userId : (chatId != 0 ? chatId : ProfileActivity.this.getDialogId());
                         detailCell.setTextAndValue("id: " + id, "ID", false);
                     } else if (position == noteRow) {
                         final TLRPC.UserFull userInfo = getMessagesController().getUserFull(userId);
